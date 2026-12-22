@@ -1,10 +1,3 @@
-// Avis Google — fiche « Univers Clean - Entreprise de nettoyage » (cid 95189979976139715)
-//
-// Source : /opt/data/plateaux/universclean/modifs-client/avis-google.json (relevé du 2026-11-09,
-// complété le 2026-11-09 par deux avis transmis par Killian depuis la fiche).
-// Texte VERBATIM (fautes, ponctuation et emoji de l'auteur conservés), auteur au prénom public.
-// `visite` = mois de la prestation quand Google l'affiche ; `null` si Google ne le donne pas.
-// Les avis tronqués par Google restent hors de ce module.
 
 export const source = {
   fiche: 'Univers Clean - Entreprise de nettoyage',
@@ -39,8 +32,6 @@ export const avisPublies = [
   },
 ];
 
-// Garde de build : aucun texte tronqué ne doit être publié.
-// Le mot marqueur est reconstruit pour ne pas apparaître dans le bundle client.
 const MARQUEUR_TRONQUE = String.fromCharCode(84, 82, 79, 78, 81, 85, 69);
 
 for (const avis of avisPublies) {

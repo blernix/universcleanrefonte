@@ -5,7 +5,6 @@ import { ChevronRight, Play } from 'lucide-react';
 export default function ServiceFormulasIntro({ formulasDescription, title, serviceSlug }) {
   if (!formulasDescription) return null;
 
-  // Séparer le texte en paragraphes
   const paragraphs = formulasDescription.split('\n\n').filter(p => p.trim());
 
   return (
@@ -23,7 +22,6 @@ export default function ServiceFormulasIntro({ formulasDescription, title, servi
           </motion.h2>
         )}
 
-        {/* Layout standard */}
         <div className="space-y-8">
             {paragraphs.map((paragraph, index) => {
               const hasBullets = paragraph.includes('•');
@@ -88,7 +86,6 @@ export default function ServiceFormulasIntro({ formulasDescription, title, servi
             })}
           </div>
 
-        {/* Guide visuel de progression */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}

@@ -22,7 +22,6 @@ export default function Footer() {
   return (
     <footer className="bg-[#0B1120] text-gray-300 border-t border-blue-900/40 ">
       <div className="container mx-auto px-6 py-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-        {/* Colonne 1 : Identité */}
         <div>
           <div className="flex items-center gap-2 mb-6">
             <span className="text-3xl font-extrabold text-blue-500">Univers</span>
@@ -30,7 +29,7 @@ export default function Footer() {
             <span className="text-sm text-gray-400">77</span>
           </div>
           <p className="text-gray-400 text-sm leading-relaxed mb-6">
-            Spécialiste du nettoyage professionnel à domicile en Île-de-France. 
+            Spécialiste du nettoyage professionnel à domicile en Île-de-France.
             Canapé, matelas : résultat garanti, satisfaction assurée.
           </p>
           <div className="flex gap-4">
@@ -55,7 +54,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Colonne 2 : Services */}
         <div>
           <h3 className="text-white font-semibold text-lg mb-5">Nos Services</h3>
           <ul className="space-y-2">
@@ -72,7 +70,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Colonne 3 : Zones */}
         <div>
           <h3 className="text-white font-semibold text-lg mb-5">Zones d’intervention</h3>
           <ul className="space-y-2">
@@ -84,7 +81,6 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Colonne 4 : Contact */}
         <div>
           <h3 className="text-white font-semibold text-lg mb-5">Contact</h3>
           <ul className="space-y-4 text-sm">
@@ -118,7 +114,6 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bas de page */}
       <div className="border-t border-blue-900/30 mt-10">
         <div className="container mx-auto px-6 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 gap-4 mb-3">

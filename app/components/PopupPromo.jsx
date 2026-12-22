@@ -18,7 +18,7 @@ export default function PopupPromo() {
         setIsOpen(true);
         setShowTrigger(true);
         localStorage.setItem("hasSeenPopup", "true");
-      }, 10000); // Affiche après 3 secondes
+      }, 10000);
 
       return () => clearTimeout(timer);
     } else {
@@ -26,7 +26,6 @@ export default function PopupPromo() {
     }
   }, []);
 
-  // Fermer avec la touche Escape
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === "Escape" && isOpen) {
@@ -38,7 +37,6 @@ export default function PopupPromo() {
     return () => window.removeEventListener("keydown", handleEscape);
   }, [isOpen]);
 
-  // Bloquer le scroll quand le popup est ouvert
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -59,7 +57,6 @@ export default function PopupPromo() {
   };
 
   const handleBackdropClick = (e) => {
-    // Fermer uniquement si on clique sur le backdrop (pas sur le contenu)
     if (e.target === e.currentTarget) {
       closePopup();
     }
@@ -67,7 +64,6 @@ export default function PopupPromo() {
 
   return (
     <>
-      {/* Bouton flottant pour réouvrir le popup */}
       <AnimatePresence>
         {showTrigger && !isOpen && (
           <motion.button
@@ -85,7 +81,6 @@ export default function PopupPromo() {
         )}
       </AnimatePresence>
 
-      {/* Popup */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -106,10 +101,8 @@ export default function PopupPromo() {
               onClick={(e) => e.stopPropagation()}
               className="!bg-white !rounded-3xl !shadow-2xl !w-full !max-w-lg !relative !overflow-hidden !my-auto !max-h-[95vh] !overflow-y-auto"
             >
-              {/* Dégradé d'arrière-plan décoratif */}
               <div className="!absolute !top-0 !left-0 !right-0 !h-2 !bg-gradient-to-r !from-blue-500 !via-blue-600 !to-blue-500" />
 
-              {/* Bouton de fermeture */}
               <button
                 onClick={closePopup}
                 className="!absolute !top-4 !right-4 !text-gray-600 hover:!text-gray-900 hover:!bg-gray-100 !rounded-full !p-2 !z-10 !transition-all !duration-200"
@@ -118,7 +111,6 @@ export default function PopupPromo() {
                 <X size={24} />
               </button>
 
-              {/* Image ajustée */}
               <div className="!w-full !max-h-[280px] !overflow-hidden !flex !justify-center !items-center !bg-gradient-to-b !from-blue-50 !to-white !pt-10 !pb-4">
                 <Image
                   src="/reduction.png"
@@ -130,7 +122,6 @@ export default function PopupPromo() {
                 />
               </div>
 
-              {/* Contenu texte */}
               <div className="!p-8 !text-gray-800">
                 <h3 id="popup-title" className="!text-2xl !font-extrabold !text-gray-900 !mb-4 !text-center">
                   ✨ Bénéficiez immédiatement de votre réduction d'impôt !
@@ -162,7 +153,6 @@ export default function PopupPromo() {
                   </p>
                 </div>
 
-                {/* CTA */}
                 <button
                   onClick={() => {
                     closePopup();

@@ -1,8 +1,5 @@
-// Services Automobile - Univers Clean 77
-// Mis à jour avec images avant/après
 
 export const automobileServices = [
-  // --- NETTOYAGE INTÉRIEUR VOITURE ---
   {
     id: 1,
     slug: 'nettoyage-voiture-interieur',
@@ -63,7 +60,6 @@ Pour un résultat encore plus abouti, nous proposons également le nettoyage des
     heroImageAlt: 'Professionnel nettoyant l\'intérieur d\'une voiture avec injection-extraction'
   },
 
-  // --- NETTOYAGE EXTÉRIEUR VOITURE ---
   {
     id: 2,
     slug: 'nettoyage-voiture-exterieur',
@@ -124,7 +120,6 @@ Résultat : une carrosserie éclatante, des jantes comme neuves et un extérieur
     heroImageAlt: 'Professionnel appliquant une protection céramique sur carrosserie de voiture'
   },
 
-  // --- NETTOYAGE COMPLET VOITURE ---
   {
     id: 3,
     slug: 'nettoyage-voiture-complet',
@@ -197,7 +192,6 @@ Offrez-lui le meilleur : un nettoyage complet signé Univers Clean.`,
   }
 ];
 
-// Classes de véhicules pour formulaires
 export const vehicleClasses = [
   { value: 'classe1', label: 'Classe 1 : Citadine / Compact (Audi A1, Fiat 500...)' },
   { value: 'classe2', label: 'Classe 2 : Berline / Break (Audi A3, VW Passat...)' },

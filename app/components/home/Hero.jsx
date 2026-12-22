@@ -7,14 +7,11 @@ import { HERO_PHOTOS, HERO_DELAY } from '@/app/data/hero-photos';
 
 export default function Hero({ onOpenModal }) {
   const [index, setIndex] = useState(0);
-  // Pauses contextuelles (survol / focus) : état interne seulement, aucun contrôle affiché.
   const [hoverPaused, setHoverPaused] = useState(false);
   const [focusPaused, setFocusPaused] = useState(false);
   const reduce = useReducedMotion();
 
   useEffect(() => {
-    // Pas de défilement automatique si la personne préfère réduire les animations,
-    // s'il n'y a qu'une photo, ou si le survol / le focus met la piste en pause.
     if (reduce) return;
     if (HERO_PHOTOS.length < 2) return;
     if (hoverPaused || focusPaused) return;
@@ -41,7 +38,6 @@ export default function Hero({ onOpenModal }) {
     <section className="bg-white pt-24 md:pt-28 pb-12 lg:pb-16">
       <div className="container mx-auto max-w-7xl px-6">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Colonne texte */}
           <div>
             <h1 className="text-3xl sm:text-4xl lg:text-[2.25rem] xl:text-[2.75rem] font-extrabold leading-[1.1] tracking-tight text-gray-900 text-balance">
               Entreprise de nettoyage à Fontainebleau et en Seine-et-Marne
@@ -82,7 +78,6 @@ export default function Hero({ onOpenModal }) {
             </div>
           </div>
 
-          {/* Colonne photos : cadre à ratio fixe, piste horizontale qui glisse */}
           <div
             className="relative aspect-[3/5] w-full max-w-[380px] mx-auto lg:ml-auto rounded-3xl overflow-hidden bg-gray-100 ring-1 ring-gray-900/10 shadow-sm"
             onMouseEnter={handleMouseEnter}

@@ -1,25 +1,21 @@
-// Composant pour injecter les schemas JSON-LD dans les pages services
-// Optimisé pour le SEO et les rich snippets Google
 import { calculateDiscountedPrice } from '@/app/utils/priceCalculations';
 
 export default function ServiceSchema({ service, ville }) {
-  // Fonction pour extraire tous les prix numériques d'une formule (après réduction si applicable)
   const extractAllPriceNumbers = (formula) => {
     if (!formula.price) return [];
     const prices = [];
     const isDiscounted = service.slug === 'nettoyage-canape' || service.slug === 'nettoyage-matelas';
-    
+
     for (const key in formula.price) {
       const priceStr = formula.price[key];
       if (!priceStr || priceStr === 'Sur devis') continue;
-      
+
       let finalPriceStr = priceStr;
       if (isDiscounted) {
         const { discounted } = calculateDiscountedPrice(priceStr);
         finalPriceStr = discounted;
       }
-      
-      // Convertir en nombre
+
       const cleanPrice = finalPriceStr.replace('€', '').replace(',', '.');
       const priceNum = parseFloat(cleanPrice);
       if (!isNaN(priceNum)) {
@@ -29,7 +25,6 @@ export default function ServiceSchema({ service, ville }) {
     return prices;
   };
 
-  // Extraire le prix minimum
   const getMinPrice = () => {
     if (!service.formulas || service.formulas.length === 0) return null;
     const firstFormula = service.formulas[0];
@@ -38,7 +33,6 @@ export default function ServiceSchema({ service, ville }) {
     return Math.min(...prices);
   };
 
-  // Extraire le prix maximum
   const getMaxPrice = () => {
     if (!service.formulas || service.formulas.length === 0) return null;
     const lastFormula = service.formulas[service.formulas.length - 1];
@@ -50,7 +44,6 @@ export default function ServiceSchema({ service, ville }) {
   const minPrice = getMinPrice();
   const maxPrice = getMaxPrice();
 
-  // 1. Schema Service
   const serviceName = ville ? `${service.title} à ${ville.nom}` : service.title;
   const serviceDescription = ville
     ? `${service.description} Intervention à ${ville.nom} (${ville.codePostal}) et ses environs. ${ville.description}`
@@ -152,7 +145,6 @@ export default function ServiceSchema({ service, ville }) {
     }
   };
 
-  // 2. Schema Breadcrumbs
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -197,7 +189,6 @@ export default function ServiceSchema({ service, ville }) {
     ]
   };
 
-  // 3. Schema FAQPage (si FAQs disponibles)
   const faqSchema = service.faqs && service.faqs.length > 0 ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -211,7 +202,6 @@ export default function ServiceSchema({ service, ville }) {
     }))
   } : null;
 
-  // 4. Schema Organization (entreprise)
   const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -231,7 +221,6 @@ export default function ServiceSchema({ service, ville }) {
       addressCountry: 'FR'
     },
     sameAs: [
-      // Ajouter ici les liens réseaux sociaux quand disponibles
       'https://www.facebook.com/universclean77',
       'https://www.instagram.com/universclean77/'
     ]
@@ -239,19 +228,16 @@ export default function ServiceSchema({ service, ville }) {
 
   return (
     <>
-      {/* Schema Service */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
 
-      {/* Schema Breadcrumbs */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      {/* Schema FAQ (si disponible) */}
       {faqSchema && (
         <script
           type="application/ld+json"
@@ -259,7 +245,6 @@ export default function ServiceSchema({ service, ville }) {
         />
       )}
 
-      {/* Schema Organization */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}

@@ -1,5 +1,3 @@
-// Villes d'intervention - Seine-et-Marne (77)
-// Chaque ville a un contenu unique pour le SEO local
 
 export const villes = [
   {

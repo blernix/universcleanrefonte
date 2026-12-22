@@ -5,7 +5,6 @@ import { X, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 export default function Modal({ isOpen, onClose, title, children }) {
-  // Fermer avec Escape
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === 'Escape') onClose();
@@ -13,7 +12,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
 
     if (isOpen) {
       document.addEventListener('keydown', handleEscape);
-      document.body.style.overflow = 'hidden'; // Bloquer scroll
+      document.body.style.overflow = 'hidden';
     }
 
     return () => {
@@ -26,7 +25,6 @@ export default function Modal({ isOpen, onClose, title, children }) {
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          {/* Overlay animé */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -36,7 +34,6 @@ export default function Modal({ isOpen, onClose, title, children }) {
             onClick={onClose}
           />
 
-          {/* Modal avec animation */}
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -47,9 +44,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="relative bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden"
           >
-            {/* Header avec gradient */}
             <div className="relative bg-gradient-to-r from-blue-600 to-blue-700 px-8 py-6">
-              {/* Décoration */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
               <div className="relative flex items-center justify-between">
@@ -73,12 +68,10 @@ export default function Modal({ isOpen, onClose, title, children }) {
               </div>
             </div>
 
-            {/* Content avec scroll */}
             <div className="overflow-y-auto max-h-[calc(90vh-120px)] px-10 py-8 bg-gradient-to-b from-white to-gray-50/30 overscroll-contain">
               {children}
             </div>
 
-            {/* Footer décoratif */}
             <div className="border-t border-gray-100 px-8 py-4 bg-gray-50">
               <div className="flex items-center justify-center gap-2 text-sm text-gray-600">
                 <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />

@@ -50,8 +50,6 @@ export default function MobileCTA() {
   const isMobilier = pathname?.includes('nettoyage-canape') || pathname?.includes('nettoyage-matelas');
   const isServicePage = pathname?.startsWith('/services/');
 
-  // Bulle « Prendre RDV » (lien Dispoo) des pages canapé et matelas : le client n'en veut plus.
-  // Elle est seulement désactivée, pas supprimée : repasser SHOW_RDV_BUBBLE à true pour la réafficher.
   const SHOW_RDV_BUBBLE = false;
   const showBubble = isMobilier ? SHOW_RDV_BUBBLE : true;
 

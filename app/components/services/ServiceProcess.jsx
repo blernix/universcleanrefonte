@@ -5,7 +5,6 @@ import { CheckCircle2 } from 'lucide-react';
 export default function ServiceProcess({ process }) {
   if (!process || process.length === 0) return null;
 
-  // Variantes d'animation pour le container
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -17,7 +16,6 @@ export default function ServiceProcess({ process }) {
     }
   };
 
-  // Variantes d'animation pour chaque carte
   const cardVariants = {
     hidden: {
       opacity: 0,
@@ -36,7 +34,6 @@ export default function ServiceProcess({ process }) {
     }
   };
 
-  // Variantes pour les numéros
   const numberVariants = {
     hidden: { scale: 0, rotate: -180 },
     visible: {
@@ -53,12 +50,10 @@ export default function ServiceProcess({ process }) {
 
   return (
     <section className="!py-32 !bg-gradient-to-b !from-gray-50 !to-white !relative !overflow-hidden">
-      {/* Décoration de fond */}
       <div className="!absolute !inset-0 !bg-[radial-gradient(circle_at_30%_20%,rgba(59,130,246,0.05)_0%,transparent_50%)]"></div>
       <div className="!absolute !inset-0 !bg-[radial-gradient(circle_at_70%_80%,rgba(139,92,246,0.05)_0%,transparent_50%)]"></div>
 
       <div className="!container !mx-auto !px-8 !text-center !max-w-7xl !relative !z-10">
-        {/* Header avec animation */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -73,7 +68,6 @@ export default function ServiceProcess({ process }) {
           </p>
         </motion.div>
 
-        {/* Grid des étapes avec animation staggered */}
         <motion.div
           className="!grid sm:!grid-cols-2 lg:!grid-cols-4 !gap-8 md:!gap-10"
           variants={containerVariants}
@@ -87,7 +81,6 @@ export default function ServiceProcess({ process }) {
               variants={cardVariants}
               className="!relative !flex !flex-col !items-center !p-8 !bg-white !rounded-3xl !shadow-lg hover:!shadow-2xl !transition-all !duration-300 !border-2 !border-gray-100 hover:!border-blue-200 !group"
             >
-              {/* Ligne de connexion entre les cartes (desktop uniquement) */}
               {index < process.length - 1 && (
                 <motion.div
                   initial={{ scaleX: 0 }}
@@ -108,13 +101,11 @@ export default function ServiceProcess({ process }) {
                 </motion.div>
               )}
 
-              {/* Badge numéro avec animation */}
               <motion.div
                 variants={numberVariants}
                 className="!flex !items-center !justify-center !h-24 !w-24 !rounded-full !bg-gradient-to-br !from-blue-500 !to-purple-600 !text-white !font-extrabold !text-4xl !mb-6 !shadow-xl group-hover:!shadow-2xl group-hover:!scale-110 !transition-all !duration-300 !border-4 !border-white !relative"
               >
                 <span className="!relative !z-10">{step.step}</span>
-                {/* Cercle animé en arrière-plan */}
                 <motion.div
                   initial={{ scale: 0, opacity: 0 }}
                   whileInView={{ scale: [0, 1.3, 1], opacity: [0, 0.3, 0] }}
@@ -124,7 +115,6 @@ export default function ServiceProcess({ process }) {
                 />
               </motion.div>
 
-              {/* Contenu avec animation */}
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
@@ -140,13 +130,11 @@ export default function ServiceProcess({ process }) {
                 </p>
               </motion.div>
 
-              {/* Effet de brillance au hover */}
               <div className="!absolute !inset-0 !bg-gradient-to-br !from-blue-400/0 !via-purple-400/0 !to-blue-400/0 group-hover:!from-blue-400/5 group-hover:!via-purple-400/5 group-hover:!to-blue-400/5 !rounded-3xl !transition-all !duration-500" />
             </motion.div>
           ))}
         </motion.div>
 
-        {/* CTA finale animée */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

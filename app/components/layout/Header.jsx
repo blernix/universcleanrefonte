@@ -23,26 +23,21 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
     { label: 'Avis', href: '/', anchor: '#avis' },
   ];
 
-  // Grouper les services par catégorie
   const servicesByCategory = {
     mobilier: servicesData.filter(s => s.category === 'mobilier'),
     locaux: servicesData.filter(s => s.category === 'locaux'),
     chantier: servicesData.filter(s => s.category === 'chantier')
   };
 
-  // Gestion du scroll pour masquer/afficher le header
   useEffect(() => {
     const controlNavbar = () => {
       const currentScrollY = window.scrollY;
 
       if (currentScrollY < 10) {
-        // Toujours visible en haut de page
         setIsVisible(true);
       } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        // Scroll vers le bas : masquer
         setIsVisible(false);
       } else if (currentScrollY < lastScrollY) {
-        // Scroll vers le haut : afficher
         setIsVisible(true);
       }
 
@@ -53,22 +48,18 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
     return () => window.removeEventListener('scroll', controlNavbar);
   }, [lastScrollY]);
 
-  // Fonction pour gérer le clic sur un lien
   const handleNavClick = (e, link) => {
     if (isHomePage) {
       e.preventDefault();
       if (link.anchor) {
-        // Scroll vers l'ancre
         const element = document.querySelector(link.anchor);
         if (element) {
           element.scrollIntoView({ behavior: 'smooth' });
         }
       } else {
-        // Scroll en haut de page (pour Accueil)
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
-    // Sinon : navigation normale vers la page (Next.js Link)
     setIsMenuOpen(false);
   };
 
@@ -80,16 +71,14 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
     >
       <div className="mx-auto px-4 lg:px-6 max-w-[1400px]">
         <div className="flex items-center justify-between h-20">
-          {/* Logo */}
           <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
-          
+
             <span className="text-2xl font-bold text-gray-900">Univers</span>
 
             <span className="text-2xl font-bold text-gray-900">Clean</span>
-            
+
           </Link>
 
-          {/* Navigation Desktop */}
           <nav role="navigation" aria-label="Navigation principale" className="hidden md:flex items-center gap-6 lg:gap-8">
             {navLinks.map((link) => (
               link.hasDropdown ? (
@@ -104,11 +93,9 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
                     <ChevronDown className={`w-4 h-4 transition-transform ${isServicesOpen ? 'rotate-180' : ''}`} />
                   </button>
 
-                  {/* Dropdown Desktop */}
                   {isServicesOpen && (
                     <div className="absolute top-full left-0 pt-2 w-80">
                       <div className="bg-white rounded-xl shadow-2xl border border-gray-100 py-4 animate-fadeIn">
-                      {/* Services Mobilier */}
                       <div className="px-4 pb-3 mb-3 border-b border-gray-100">
                          <p className="text-xs font-bold text-gray-600 uppercase mb-3">Textile</p>
                         <div className="space-y-1">
@@ -127,7 +114,6 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
                         </div>
                       </div>
 
-                      {/* Services Locaux */}
                       <div className="px-4">
                          <p className="text-xs font-bold text-gray-600 uppercase mb-3">Locaux & Chantier</p>
                         <div className="!space-y-1">
@@ -162,9 +148,7 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
             ))}
           </nav>
 
-          {/* CTA Desktop */}
           <div className="hidden md:flex items-center gap-2 lg:gap-3">
-            {/* Réseaux sociaux + Téléphone */}
             <div className="flex items-center gap-1">
               <a
                 href="https://www.facebook.com/universclean77"
@@ -195,12 +179,6 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
 
              <div className="w-px h-6 bg-gray-300/50"></div>
 
-            {/* <button
-              onClick={() => onOpenRedirectModal && onOpenRedirectModal()}
-              className="btn-primary whitespace-nowrap"
-            >
-              Rendez-vous
-            </button> */}
             <button
               onClick={() => onOpenModal && onOpenModal('general')}
               className="btn-primary whitespace-nowrap"
@@ -209,7 +187,6 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
             </button>
           </div>
 
-          {/* Menu Mobile Button */}
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="md:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
@@ -223,7 +200,6 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
           </button>
         </div>
 
-        {/* Menu Mobile */}
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-gray-200 animate-fadeIn">
             <nav role="navigation" aria-label="Navigation mobile" className="flex flex-col gap-3">
@@ -238,10 +214,8 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
                        <ChevronDown className={`w-4 h-4 transition-transform ${isMobileServicesOpen ? 'rotate-180' : ''}`} />
                     </button>
 
-                    {/* Dropdown Mobile */}
                     {isMobileServicesOpen && (
                       <div className="pl-4 mt-2 space-y-3 animate-fadeIn">
-                        {/* Services Mobilier */}
                         <div>
                            <p className="text-xs font-bold text-gray-600 uppercase mb-2">Mobilier</p>
                           <div className="space-y-1">
@@ -261,7 +235,6 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
                           </div>
                         </div>
 
-                        {/* Services Locaux & Chantier */}
                         <div className="pt-3 border-t border-gray-100">
                            <p className="text-xs font-bold text-gray-600 uppercase mb-2">Locaux & Chantier</p>
                           <div className="space-y-1">
@@ -295,10 +268,8 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
                 )
               ))}
 
-              {/* Séparateur */}
               <div className="border-t border-gray-200 my-3"></div>
 
-              {/* Réseaux sociaux + Téléphone Mobile */}
               <div className="flex items-center gap-3 py-2">
                  <span className="text-sm font-medium text-gray-800">Suivez-nous :</span>
                  <a
@@ -328,15 +299,6 @@ export default function Header({ onOpenModal, onOpenRedirectModal }) {
                 </a>
               </div>
 
-              {/* <button
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  onOpenRedirectModal && onOpenRedirectModal();
-                }}
-                className="btn-primary w-full mt-2"
-              >
-                Rendez-vous
-              </button> */}
               <button
                 onClick={() => {
                   setIsMenuOpen(false);

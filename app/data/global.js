@@ -1,8 +1,4 @@
-// Données globales - FAQ et À Propos
 
-// ========================================
-// FAQ GLOBALE - Questions générales
-// ========================================
 
 export const globalFAQ = [
   {
@@ -31,17 +27,9 @@ export const globalFAQ = [
   }
 ];
 
-// ========================================
-// CONTENU "À PROPOS"
-// ========================================
-
 export const aboutContent = {
   intro: {
     title: 'À propos de nous',
-    // Texte du client, verbatim : 4 blocs dans l'ordre reçu
-    // (0 accroche · 1 méthode · 2 prestations + objectif · 3 assurance).
-    // La majuscule de « Notre objectif : Offrir » est conservée telle quelle.
-    // `**…**` marque les passages en gras de la carte client (rendus par About.jsx).
     blocks: [
       `**Univers Clean** est une entreprise spécialisée dans le **nettoyage à Fontainebleau**. Nous intervenons auprès des **particuliers et des professionnels** en **Seine-et-Marne (77)**.`,
       `**Matériel professionnel**, méthode adaptée à chaque surface et contrôle final avec vous avant de partir.`,

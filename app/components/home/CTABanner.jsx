@@ -5,7 +5,6 @@ import { Phone, Mail } from 'lucide-react';
 export default function CTABanner({ onOpenModal }) {
   return (
     <section className="relative overflow-hidden py-32   bg-gradient-to-br from-blue-700 via-blue-600 to-blue-800 text-white">
-      {/* Éléments décoratifs */}
       <div className="absolute top-[-10%] left-[-10%] w-[30rem] h-[30rem] bg-blue-500/20 rounded-full blur-3xl" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[30rem] h-[30rem] bg-blue-400/20 rounded-full blur-3xl" />
 

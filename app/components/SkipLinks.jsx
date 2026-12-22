@@ -1,5 +1,3 @@
-// Composant SkipLinks pour l'accessibilité
-// Permet aux utilisateurs de lecteurs d'écran de sauter directement au contenu principal
 
 export default function SkipLinks() {
   return (

@@ -19,7 +19,6 @@ export default function ServiceFormulas({
   setSelectedMatelasSize,
   onOpenModal
 }) {
-  // État pour gérer l'expansion de chaque carte
   const [expandedCards, setExpandedCards] = useState({});
 
   const toggleCardExpansion = (index) => {
@@ -29,12 +28,10 @@ export default function ServiceFormulas({
     }));
   };
 
-  // Si pas de formules, afficher la version simple avec tarifs
   if (!hasFormulas) {
     return (
       <section className="!py-32 bg-white">
         <div className="container mx-auto px-8 max-w-7xl">
-          {/* Sélecteur de classe pour automobile */}
           {isAutomobile && service.price && typeof service.price === 'object' && (
             <div className="!mb-16 flex justify-center gap-5 flex-wrap">
               {[
@@ -58,7 +55,6 @@ export default function ServiceFormulas({
           )}
 
           <div className="grid lg:grid-cols-2 gap-20 items-center">
-            {/* Image + Tarifs */}
             <div className="relative">
               <img
                 src={service.image}
@@ -86,7 +82,6 @@ export default function ServiceFormulas({
               </div>
             </div>
 
-            {/* Texte et liste des prestations */}
             <div>
               <h2 className="text-4xl font-bold text-gray-900 mb-6">
                 {isAutomobile ? "Un Soin Expert pour Votre Véhicule" : "Un Soin Expert et Respectueux pour Vos Textiles"}
@@ -111,7 +106,6 @@ export default function ServiceFormulas({
     );
   }
 
-  // Si formules disponibles, afficher les cartes
   return (
     <section className="!py-32 bg-white">
       <div className="container mx-auto px-8 max-w-7xl">
@@ -229,9 +223,7 @@ export default function ServiceFormulas({
                 </p>
               </div>
 
-              {/* Section des benefits avec flex-grow pour pousser le bouton en bas */}
               <div className="flex-grow space-y-4">
-                {/* Déterminer combien d'items afficher */}
                 {(() => {
                   const maxItemsCollapsed = 5;
                   const isExpanded = expandedCards[index];
@@ -258,7 +250,6 @@ export default function ServiceFormulas({
                         ))}
                       </AnimatePresence>
 
-                      {/* Bouton Voir plus/moins */}
                       {hasMore && (
                         <button
                           onClick={(e) => {

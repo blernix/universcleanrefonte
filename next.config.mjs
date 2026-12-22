@@ -10,7 +10,6 @@ const nextConfig = {
     root: process.cwd()
   },
 
-  // Headers de sécurité
   async headers() {
     return [
       {

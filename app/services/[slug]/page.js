@@ -1,14 +1,12 @@
 import { servicesData } from '@/app/data/services';
 import ServicePageClient from './ServicePageClient';
 
-// Generate static paths for all services
 export async function generateStaticParams() {
   return servicesData.map((service) => ({
     slug: service.slug,
   }));
 }
 
-// Generate dynamic metadata for each service page
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = servicesData.find(s => s.slug === slug);
@@ -20,7 +18,6 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  // Extraire le prix minimum si des formules existent
   let minPrice = null;
   if (service.formulas && service.formulas.length > 0) {
     const firstFormula = service.formulas[0];
@@ -33,10 +30,8 @@ export async function generateMetadata({ params }) {
     }
   }
 
-  // Construire le titre optimisé SEO (pages directes uniquement)
   const title = `${service.seoTitle || service.title} à Fontainebleau et Alentours (77) | Univers Clean 77`;
 
-  // Construire la description optimisée SEO (copie arbitrée, pages directes uniquement)
   let description = service.metaDescription || service.description || service.shortDescription;
 
   if (!service.metaDescription) {
@@ -47,12 +42,10 @@ export async function generateMetadata({ params }) {
     }
   }
 
-  // Limiter la description à 160 caractères pour le SEO
   if (description.length > 160) {
     description = description.substring(0, 157) + '...';
   }
 
-  // Mots-clés spécifiques au service
   const baseKeywords = [
     'nettoyage professionnel',
     'Seine-et-Marne',

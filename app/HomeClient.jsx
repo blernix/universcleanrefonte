@@ -78,7 +78,6 @@ export default function HomeClient() {
         <FAQ />
 
         <SectionSeparator variant="blue" />
-        {/* <CTABanner onOpenModal={handleOpenModal} /> */}
       </main>
 
       <Footer />

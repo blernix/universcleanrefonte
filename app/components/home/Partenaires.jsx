@@ -13,7 +13,6 @@ export default function Partenaires() {
   return (
     <section id="partenaires" aria-labelledby="partenaires-title" className="py-20 bg-gray-50">
       <div className="container mx-auto px-6 max-w-7xl">
-        {/* Titre */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -28,7 +27,6 @@ export default function Partenaires() {
           </p>
         </motion.div>
 
-        {/* Logos des partenaires - rangée statique */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8 justify-items-center">
           {partenaires.map((partenaire) => (
             <div key={partenaire.id} className="w-64">

@@ -11,7 +11,6 @@ export default function ServiceConversion({
 
   return (
     <section className="!py-32 bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white relative overflow-hidden">
-      {/* Éléments décoratifs */}
       <div className="absolute top-[-10%] right-[-10%] w-[40rem] h-[40rem] bg-blue-500/20 rounded-full blur-3xl" />
       <div className="absolute bottom-[-10%] left-[-10%] w-[40rem] h-[40rem] bg-blue-400/20 rounded-full blur-3xl" />
 
@@ -32,7 +31,6 @@ export default function ServiceConversion({
             Économisez <span className="!text-yellow-400 font-bold">{savingsData.discount}%</span> en choisissant le nettoyage complet !
           </p>
 
-          {/* Sélecteur de classe de véhicule */}
           <div className="bg-white/20 backdrop-blur-md !px-8 !py-6 rounded-2xl border border-white/30 max-w-4xl !mx-auto">
             <div className="!text-center !mb-4">
               <p className="!text-blue-100 !text-sm">Sélectionnez votre type de véhicule pour voir l'économie :</p>
@@ -59,9 +57,7 @@ export default function ServiceConversion({
           </div>
         </motion.div>
 
-        {/* Comparaison des prix */}
         <div className="grid md:grid-cols-3 gap-8 !mb-16">
-          {/* Prix actuel */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -78,7 +74,6 @@ export default function ServiceConversion({
             </div>
           </motion.div>
 
-          {/* Prix combiné sans réduction */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -96,7 +91,6 @@ export default function ServiceConversion({
             </div>
           </motion.div>
 
-          {/* Prix complet avec réduction */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -118,7 +112,6 @@ export default function ServiceConversion({
           </motion.div>
         </div>
 
-        {/* CTA vers le complet */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

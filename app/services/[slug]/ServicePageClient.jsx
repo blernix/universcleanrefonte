@@ -9,7 +9,6 @@ import Footer from '@/app/components/layout/Footer';
 import SectionSeparator from '@/app/components/SectionSeparator';
 import RedirectConfirmModal from '@/app/components/RedirectConfirmModal';
 
-// Import service components
 import ServiceHero from '@/app/components/services/ServiceHero';
 import ServiceFormulasIntro from '@/app/components/services/ServiceFormulasIntro';
 import ServiceFormulas from '@/app/components/services/ServiceFormulas';
@@ -55,8 +54,6 @@ export default function ServicePageClient({ service, ville }) {
 
       <Header onOpenModal={handleOpenModal} onOpenRedirectModal={() => setShowRedirectModal(true)} />
 
-      {/* overflow-x-clip et non overflow-hidden : overflow-hidden cree un conteneur de
-          defilement et empeche la colonne photo du hero de rester collante (position: sticky). */}
       <main className="overflow-x-clip">
         <ServiceHero
           service={service}
@@ -66,7 +63,6 @@ export default function ServicePageClient({ service, ville }) {
           ville={ville}
         />
 
-        {/* Bloc spécifique à la ville (SEO local) */}
         {ville && (
           <>
             <section className="py-10 bg-white" aria-label={`Informations locales - ${ville.nom}`}>
@@ -103,9 +99,6 @@ export default function ServicePageClient({ service, ville }) {
           </>
         )}
 
-        {/* Formulas Introduction */}
-      
-        {/* Formulas Section */}
         <ServiceFormulas
           service={service}
           isAutomobile={false}
@@ -123,14 +116,6 @@ export default function ServicePageClient({ service, ville }) {
           onOpenModal={handleOpenModal}
         />
 
-          {/* <ServiceFormulasIntro
-          formulasDescription={service.formulasDescription}
-          title={hasFormulas && service.formulas.length > 1 ? "Trois formules adaptées à vos besoins" : null}
-          serviceSlug={service.slug}
-        /> */}
-
-
-        {/* Comparison Section (si plusieurs formules) */}
         {hasFormulas && service.formulas.length > 1 && (
           <>
             <SectionSeparator variant="reverseLight" />
@@ -140,15 +125,10 @@ export default function ServicePageClient({ service, ville }) {
 
         <SectionSeparator variant="gray" />
 
-        {/* Process Section */}
         <ServiceProcess process={service.process} />
 
         <SectionSeparator variant="reverseGray" />
 
-        {/* Benefits Section *
-        <ServiceBenefits benefits={service.benefits} /> */}
-
-        {/* Before/After Section (si disponible) */}
         {service.beforeAfterImages && service.beforeAfterImages.length > 0 && (
           <>
             <SectionSeparator variant="light" />
@@ -178,7 +158,6 @@ export default function ServicePageClient({ service, ville }) {
           </>
         )}
 
-        {/* Zone d'intervention - toutes les pages mobilier */}
         {isMobilier && (
           <>
             <SectionSeparator variant="light" />
@@ -191,23 +170,19 @@ export default function ServicePageClient({ service, ville }) {
 
         <SectionSeparator variant="light" />
 
-        {/* FAQ Section */}
         <ServiceFAQ faqs={service.faqs} />
 
         <SectionSeparator variant="reverseLight" />
 
-        {/* Testimonials Section */}
         <GoogleReviews />
 
         <SectionSeparator variant="blue" />
 
-        {/* CTA Section */}
         <ServiceCTA onOpenModal={handleOpenModal} />
       </main>
 
       <Footer />
 
-      {/* Modal */}
       <Modal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} title={`Devis ${service.title}`}>
         <ContactForm formType={service.slug} onSuccess={() => setIsModalOpen(false)} />
       </Modal>

@@ -1,4 +1,3 @@
-// Export centralisé de tous les services
 import { mobilierServices, canapeTypes, matelasSizes } from './mobilier.js';
 import { locauxServices } from './locaux.js';
 

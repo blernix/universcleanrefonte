@@ -7,7 +7,6 @@ import { globalFAQ } from '@/app/data/global';
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
 
-  // Schema FAQPage pour Google Rich Results
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -23,7 +22,6 @@ export default function FAQ() {
 
   return (
     <section id="faq" aria-labelledby="faq-title" className="!py-32 bg-gradient-to-b from-gray-50 to-white">
-      {/* Schema FAQPage */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

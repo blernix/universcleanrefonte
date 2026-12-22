@@ -9,7 +9,6 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-// Metadata SEO optimisée
 export const metadata = {
   metadataBase: new URL("https://univers-clean77.fr"),
   title: "Univers Clean 77 - Nettoyage Professionnel à Domicile en Île-de-France",
@@ -64,7 +63,6 @@ export const metadata = {
   },
 };
 
-// Schema.org LocalBusiness
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -158,7 +156,6 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fr">
       <head>
-        {/* Google Tag Manager */}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -169,7 +166,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
 
-        {/* META PIXEL CODE */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -186,29 +182,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             `,
           }}
         />
-        {/* END META PIXEL CODE */}
 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        {/* Umami Analytics */}
         <script defer src="https://analytique.killian-lecrut.com/script.js" data-website-id="d9a4e583-eb61-4adb-a1a6-76515639e6b6"></script>
         <script defer src="https://analytique.killian-lecrut.com/recorder.js" data-website-id="d9a4e583-eb61-4adb-a1a6-76515639e6b6" data-sample-rate="1" data-mask-level="moderate" data-max-duration="300000"></script>
       </head>
       <body className={`${inter.variable} antialiased bg-white text-gray-900 pb-20 lg:pb-0`}>
-        {/* Noscript pour Facebook (optionnel mais recommandé) */}
         <noscript>
-          <img 
-            height="1" 
-            width="1" 
+          <img
+            height="1"
+            width="1"
             style={{ display: 'none' }}
             src="https://www.facebook.com/tr?id=895827903143970&ev=PageView&noscript=1"
           />
         </noscript>
 
-        {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-WXK2NJDX"
@@ -219,7 +211,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </noscript>
 
         <SmoothAnchor />
-        {/* <DispooWidget /> */}
         {children}
 
         <MobileCTA />

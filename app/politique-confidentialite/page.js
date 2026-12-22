@@ -18,7 +18,6 @@ export default function PolitiqueConfidentialitePage() {
           </p>
 
           <div className="prose prose-lg max-w-none">
-            {/* Introduction */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Introduction</h2>
               <p className="text-gray-700 mb-4">
@@ -29,7 +28,6 @@ export default function PolitiqueConfidentialitePage() {
               </p>
             </section>
 
-            {/* Responsable du traitement */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Responsable du traitement des données</h2>
               <div className="bg-gray-50 p-6 rounded-lg">
@@ -40,7 +38,6 @@ export default function PolitiqueConfidentialitePage() {
               </div>
             </section>
 
-            {/* Données collectées */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Données personnelles collectées</h2>
               <p className="text-gray-700 mb-4">
@@ -67,7 +64,6 @@ export default function PolitiqueConfidentialitePage() {
               </ul>
             </section>
 
-            {/* Finalités */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Finalités du traitement</h2>
               <p className="text-gray-700 mb-4">
@@ -84,7 +80,6 @@ export default function PolitiqueConfidentialitePage() {
               </ul>
             </section>
 
-            {/* Base légale */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Base légale du traitement</h2>
               <p className="text-gray-700 mb-4">
@@ -98,7 +93,6 @@ export default function PolitiqueConfidentialitePage() {
               </ul>
             </section>
 
-            {/* Destinataires */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Destinataires des données</h2>
               <p className="text-gray-700 mb-4">
@@ -124,7 +118,6 @@ export default function PolitiqueConfidentialitePage() {
               </p>
             </section>
 
-            {/* Durée de conservation */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Durée de conservation</h2>
               <p className="text-gray-700 mb-4">
@@ -138,7 +131,6 @@ export default function PolitiqueConfidentialitePage() {
               </ul>
             </section>
 
-            {/* Sécurité */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Sécurité des données</h2>
               <p className="text-gray-700">
@@ -146,7 +138,6 @@ export default function PolitiqueConfidentialitePage() {
               </p>
             </section>
 
-            {/* Droits */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Vos droits</h2>
               <p className="text-gray-700 mb-4">
@@ -180,7 +171,6 @@ export default function PolitiqueConfidentialitePage() {
               </p>
             </section>
 
-            {/* Cookies */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Cookies et technologies similaires</h2>
               <p className="text-gray-700 mb-4">
@@ -233,7 +223,6 @@ export default function PolitiqueConfidentialitePage() {
               </p>
             </section>
 
-            {/* Transfert de données */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Hébergement et transfert de données</h2>
               <div className="bg-gray-50 p-6 rounded-lg mb-4">
@@ -252,7 +241,6 @@ export default function PolitiqueConfidentialitePage() {
               </p>
             </section>
 
-            {/* Modification */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Modification de la politique de confidentialité</h2>
               <p className="text-gray-700">
@@ -260,7 +248,6 @@ export default function PolitiqueConfidentialitePage() {
               </p>
             </section>
 
-            {/* Contact */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Contact</h2>
               <p className="text-gray-700 mb-4">

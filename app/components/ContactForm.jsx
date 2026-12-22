@@ -5,7 +5,6 @@ import emailjs from '@emailjs/browser';
 import { Loader2, Send, CheckCircle2, XCircle, Edit3 } from 'lucide-react';
 import { canapeTypes, matelasSizes } from '@/app/data/services';
 
-// Configuration centrale pour chaque type de formulaire
 export const formFieldsConfig = {
   'nettoyage-canape': {
     subject: 'Demande de devis - Nettoyage Canapé',
@@ -29,25 +28,24 @@ export const formFieldsConfig = {
   }
 };
 
-const initialFormData = { 
-  name: '', 
-  email: '', 
-  phone: '', 
-  message: '', 
-  canapeType: '', 
-  matelasSize: '', 
+const initialFormData = {
+  name: '',
+  email: '',
+  phone: '',
+  message: '',
+  canapeType: '',
+  matelasSize: '',
   ville: ''
 };
 
 export default function ContactForm({ formType = 'general', onClose, onSuccess }) {
-  // Protection : si formType n'existe pas ou n'est pas valide, utiliser 'general'
   const validFormType = formFieldsConfig[formType] ? formType : 'general';
   const config = formFieldsConfig[validFormType];
   const [formData, setFormData] = useState(initialFormData);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'recap', 'success', 'error', or null
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   const requiredFields = ['name', 'email', 'phone', 'message'];
 
@@ -65,7 +63,7 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
       newErrors.phone = 'Le format du numéro est invalide.';
     }
     if (!data.message.trim()) newErrors.message = 'Le message est requis.';
-    
+
     return newErrors;
   };
 
@@ -120,7 +118,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
     });
   };
 
-  // Vue de Récapitulatif
   if (submitStatus === 'recap') {
     return (
       <div className="space-y-6">
@@ -169,7 +166,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
     );
   }
 
-  // Vue de Succès
   if (submitStatus === 'success') {
     return (
       <div className="!text-center !py-12">
@@ -186,7 +182,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
             setSubmitStatus(null);
             setFormData(initialFormData);
             setTouched({});
-            // Appelle onSuccess en priorité (ferme la modale), sinon onClose
             if (onSuccess) {
               onSuccess();
             } else if (onClose) {
@@ -201,7 +196,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
     );
   }
 
-  // Vue d'Erreur
   if (submitStatus === 'error') {
     return (
       <div className="!text-center !py-12">
@@ -223,15 +217,12 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
     );
   }
 
-  // Animation shake pour les champs invalides
   const shakeAnimation = `@keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } } .shake { animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both; }`;
 
-  // Vue du Formulaire Initial
   return (
     <>
       <style>{shakeAnimation}</style>
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
-        {/* Nom */}
         {config.fields.includes('name') && (
           <div className="group">
             <label htmlFor="name" className="block !text-sm font-semibold !text-gray-800 !mb-3">
@@ -256,7 +247,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
           </div>
         )}
 
-        {/* Email */}
         {config.fields.includes('email') && (
           <div className="group">
             <label htmlFor="email" className="block !text-sm font-semibold !text-gray-800 !mb-3">
@@ -281,7 +271,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
           </div>
         )}
 
-        {/* Téléphone */}
         {config.fields.includes('phone') && (
           <div className="group">
             <label htmlFor="phone" className="block !text-sm font-semibold !text-gray-800 !mb-3">
@@ -306,7 +295,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
           </div>
         )}
 
-        {/* Type de canapé */}
         {config.fields.includes('canapeType') && (
           <div className="group">
             <label htmlFor="canapeType" className="block !text-sm font-semibold !text-gray-800 !mb-3">
@@ -327,7 +315,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
           </div>
         )}
 
-        {/* Taille matelas */}
         {config.fields.includes('matelasSize') && (
           <div className="group">
             <label htmlFor="matelasSize" className="block !text-sm font-semibold !text-gray-800 !mb-3">
@@ -348,7 +335,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
           </div>
         )}
 
-        {/* Ville */}
         {config.fields.includes('ville') && (
           <div className="group">
             <label htmlFor="ville" className="block !text-sm font-semibold !text-gray-800 !mb-3">
@@ -366,7 +352,6 @@ export default function ContactForm({ formType = 'general', onClose, onSuccess }
           </div>
         )}
 
-        {/* Message */}
         {config.fields.includes('message') && (
           <div className="group">
             <label htmlFor="message" className="block !text-sm font-semibold !text-gray-800 !mb-3">

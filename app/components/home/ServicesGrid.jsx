@@ -10,7 +10,6 @@ export default function ServicesGrid() {
   return (
     <section id="services" aria-labelledby="services-title" className="py-24 bg-gray-50">
       <div className="container !mx-auto !px-4">
-        {/* En-tête */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -25,7 +24,6 @@ export default function ServicesGrid() {
           </p>
         </motion.div>
 
-        {/* Grille */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
           {sortedServices.map((service, index) => (
             <motion.div
@@ -38,8 +36,7 @@ export default function ServicesGrid() {
             >
               <Link href={`/services/${service.slug}`} className="block h-full">
                 <div className="relative group bg-white border border-gray-200 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-500 flex flex-col h-full hover:-translate-y-2">
-                  
-                  {/* Image */}
+
                   <div className="relative h-44 w-full overflow-hidden">
                     <img
                       src={service.image}
@@ -48,7 +45,6 @@ export default function ServicesGrid() {
                     />
                   </div>
 
-                  {/* Contenu */}
                   <div className="flex flex-col flex-grow !p-6 !text-center relative z-10 bg-white transition-all duration-500 group-hover:bg-gradient-to-br group-hover:from-white group-hover:to-blue-50">
                     <h3 className="!text-xl font-bold !text-gray-900 mb-4 !text-center">
                       {service.title}
@@ -57,7 +53,6 @@ export default function ServicesGrid() {
                       {service.shortDescription}
                     </p>
 
-                    {/* CTA */}
                     <div className="flex items-center justify-center gap-2 text-blue-600 font-semibold group-hover:text-blue-700 transition-colors">
                       <span>En savoir plus</span>
                       <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-2" />

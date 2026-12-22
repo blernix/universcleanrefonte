@@ -1,7 +1,5 @@
-// Services Locaux & Chantier - Univers Clean 77
 
 export const locauxServices = [
-  // --- NETTOYAGE LOCAUX / BUREAU ---
   {
     id: 6,
     slug: 'nettoyage-locaux-bureau',
@@ -72,7 +70,6 @@ Nos agents de nettoyage utilisent des produits professionnels respectueux de l'e
     heroImageAlt: 'Nettoyage professionnel de bureaux en Seine-et-Marne'
   },
 
-  // --- NETTOYAGE FIN DE CHANTIER ---
   {
     id: 7,
     slug: 'nettoyage-fin-chantier',

@@ -14,7 +14,6 @@ export default function MentionsLegalesPage() {
           <h1 className="text-4xl font-bold text-gray-900 mb-8">Mentions Légales</h1>
 
           <div className="prose prose-lg max-w-none">
-            {/* Éditeur du site */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Éditeur du site</h2>
               <div className="bg-gray-50 p-6 rounded-lg">
@@ -29,7 +28,6 @@ export default function MentionsLegalesPage() {
               </div>
             </section>
 
-            {/* Siège social */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Siège social</h2>
               <div className="bg-gray-50 p-6 rounded-lg">
@@ -39,13 +37,11 @@ export default function MentionsLegalesPage() {
               </div>
             </section>
 
-            {/* Directeur de publication */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Directeur de publication</h2>
               <p className="text-gray-700">PARSY Eric, Chef d'entreprise</p>
             </section>
 
-            {/* Contact */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Contact</h2>
               <div className="bg-gray-50 p-6 rounded-lg">
@@ -55,7 +51,6 @@ export default function MentionsLegalesPage() {
               </div>
             </section>
 
-            {/* Hébergeur */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Hébergement</h2>
               <div className="bg-gray-50 p-6 rounded-lg">
@@ -67,7 +62,6 @@ export default function MentionsLegalesPage() {
               </div>
             </section>
 
-            {/* Activité */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Activité</h2>
               <p className="text-gray-700 mb-4">
@@ -83,7 +77,6 @@ export default function MentionsLegalesPage() {
               </ul>
             </section>
 
-            {/* Propriété intellectuelle */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Propriété intellectuelle</h2>
               <p className="text-gray-700 mb-4">
@@ -95,7 +88,6 @@ export default function MentionsLegalesPage() {
               </p>
             </section>
 
-            {/* Crédits */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Crédits</h2>
               <div className="bg-gray-50 p-6 rounded-lg">
@@ -111,7 +103,6 @@ export default function MentionsLegalesPage() {
               </div>
             </section>
 
-            {/* Données personnelles */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Protection des données personnelles</h2>
               <p className="text-gray-700">
@@ -122,7 +113,6 @@ export default function MentionsLegalesPage() {
               </p>
             </section>
 
-            {/* Médiation */}
             <section className="mb-10">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">Médiation de la consommation</h2>
               <p className="text-gray-700 mb-4">

@@ -1,37 +1,30 @@
 @import "tailwindcss";
 
-/* Variables de couleurs - Design blanc/bleu professionnel */
 :root {
-  /* Couleurs principales */
-  --primary: #2563EB;        /* Bleu confiance */
-  --primary-dark: #1E40AF;   /* Bleu foncé hover */
-  --primary-light: #60A5FA;  /* Bleu clair */
 
-  /* Couleurs secondaires */
-  --secondary: #10B981;      /* Vert succès/fraîcheur */
-  --accent: #F59E0B;         /* Orange urgence/CTA */
+  --primary: #2563EB;
+  --primary-dark: #1E40AF;
+  --primary-light: #60A5FA;
 
-  /* Backgrounds */
+  --secondary: #10B981;
+  --accent: #F59E0B;
+
   --background: #FFFFFF;
-  --background-secondary: #F9FAFB;  /* Gris très clair sections */
-  --background-tertiary: #F3F4F6;   /* Gris clair cards */
+  --background-secondary: #F9FAFB;
+  --background-tertiary: #F3F4F6;
 
-  /* Textes */
-  --text-primary: #111827;    /* Noir texte principal */
-  --text-secondary: #6B7280;  /* Gris texte secondaire */
-  --text-muted: #9CA3AF;      /* Gris texte désactivé */
+  --text-primary: #111827;
+  --text-secondary: #6B7280;
+  --text-muted: #9CA3AF;
 
-  /* Bordures */
   --border-light: #E5E7EB;
   --border-medium: #D1D5DB;
 
-  /* Ombres */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
 
-  /* Font */
   --font-inter: var(--font-inter);
 }
 
@@ -61,7 +54,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Utilitaires globaux */
 .container {
   width: 100%;
   max-width: 1280px;
@@ -75,7 +67,6 @@ body {
   }
 }
 
-/* Animations réutilisables */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -134,7 +125,6 @@ body {
   animation: marquee 30s linear infinite;
 }
 
-/* Boutons globaux */
 .btn-primary {
   background: var(--primary);
   color: white;
@@ -174,7 +164,6 @@ body {
   box-shadow: var(--shadow-lg);
 }
 
-/* Accessibility - Focus visible */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;

@@ -5,21 +5,18 @@ import Image from 'next/image';
 import SectionSeparator from '@/app/components/SectionSeparator';
 
 export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpenModal, ville }) {
-  // Calculer le prix minimum dynamiquement
   const getMinPrice = () => {
     if (!service.formulas || service.formulas.length === 0) return null;
 
     let minPrice = Infinity;
     service.formulas.forEach(formula => {
       if (formula.price) {
-        // Si le prix est un objet (différentes classes), prendre le minimum
         if (typeof formula.price === 'object') {
           Object.values(formula.price).forEach(priceStr => {
             const price = parseInt(priceStr.replace('€', '').trim());
             if (price < minPrice) minPrice = price;
           });
         } else {
-          // Si le prix est une string simple
           const price = parseInt(formula.price.replace('€', '').trim());
           if (price < minPrice) minPrice = price;
         }
@@ -37,14 +34,12 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
       <div className="!container !relative !mx-auto !px-4 sm:!px-6 md:!px-12 !max-w-7xl">
         <div className="!grid lg:!grid-cols-2 !gap-8 md:!gap-12 lg:!gap-16 !items-start">
 
-          {/* Bloc texte - Order 1 sur mobile et desktop */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="!space-y-6 md:!space-y-8 !order-1 !text-center lg:!text-left"
           >
-            {/* Badge catégorie */}
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -55,7 +50,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
               <span className="!uppercase !tracking-wider">Service Premium</span>
             </motion.div>
 
-            {/* Titre */}
             <h1 className="!text-4xl sm:!text-5xl md:!text-6xl lg:!text-7xl !font-black !leading-[1.1] !tracking-tight !text-gray-900">
               {(!ville && service.heroTitleDirect) || service.heroTitle || service.title}
               {ville && (
@@ -70,19 +64,16 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
               )}
             </h1>
 
-            {/* Description */}
             <p className="!text-base sm:!text-lg md:!text-xl !text-gray-600 !max-w-2xl !leading-relaxed !mx-auto lg:!mx-0 whitespace-pre-line">
               {(!ville && service.heroDescriptionDirect) || service.heroDescription || service.description || service.shortDescription}
             </p>
 
-            {/* Intro locale - pages directes uniquement */}
             {!ville && service.localIntro && (
               <p className="!text-base sm:!text-lg md:!text-xl !text-gray-700 !max-w-2xl !leading-relaxed !mx-auto lg:!mx-0">
                 {service.localIntro}
               </p>
             )}
 
-            {/* Info formules - Afficher uniquement s'il y a plus d'une formule */}
             {hasFormulas && service.formulas.length > 1 && (
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -95,7 +86,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
               </motion.div>
             )}
 
-            {/* Bloc image - Order 2 sur mobile uniquement (entre formules et CTAs) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -103,8 +93,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
               className="!relative !flex !justify-center !items-center lg:!hidden !order-2"
             >
 
-
-              {/* Badge flottant - Garantie */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -117,7 +105,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
                 </p>
               </motion.div>
 
-              {/* Image principale */}
               <div className="!relative !w-full !max-w-lg !aspect-square sm:!aspect-[4/3]">
                 <div className="!relative !w-full !h-full !bg-white !p-2 sm:!p-4 !rounded-2xl !shadow-xl !overflow-hidden !border !border-gray-200">
                   <Image
@@ -133,7 +120,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
               </div>
             </motion.div>
 
-            {/* CTAs - Order 3 sur mobile, cachés sur desktop */}
             <div className="!flex !flex-col sm:!flex-row !gap-4 !pt-4 !justify-center lg:!justify-start !order-3 lg:!hidden">
               <motion.button
                 onClick={() => onOpenModal && onOpenModal()}
@@ -164,8 +150,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
             </div>
           </motion.div>
 
-          {/* Bloc image + CTAs - Desktop uniquement (colonne de droite) */}
-          {/* Collée en haut de la fenêtre pendant le défilement du texte, pour éviter le vide sous la photo. */}
           <div className="!hidden lg:!flex !flex-col !gap-8 !order-2 lg:!sticky lg:!top-28 lg:!self-start">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
@@ -174,8 +158,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
               className="!relative !flex !justify-center !items-start"
             >
 
-
-            {/* Badge flottant - Garantie */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -188,7 +170,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
               </p>
             </motion.div>
 
-            {/* Image principale */}
             <div className="!relative !w-full !max-w-lg !aspect-square sm:!aspect-[4/3]">
               <div className="!relative !w-full !h-full !bg-white !p-2 sm:!p-4 !rounded-2xl !shadow-xl !overflow-hidden !border !border-gray-200">
                 <Image
@@ -204,7 +185,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
             </div>
             </motion.div>
 
-            {/* CTAs - Desktop uniquement, sous la photo */}
             <div className="!flex !flex-col !gap-4 !w-full">
               <motion.button
                 onClick={() => onOpenModal && onOpenModal()}
@@ -235,7 +215,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
           </div>
         </div>
 
-        {/* Badges d'avantages */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -264,7 +243,6 @@ export default function ServiceHero({ service, isAutomobile, hasFormulas, onOpen
         </motion.div>
       </div>
 
-      {/* Séparateur de section */}
       <SectionSeparator variant="gray" />
     </section>
   );

@@ -1,14 +1,11 @@
-// Services Mobilier - Univers Clean 77
 
 export const mobilierServices = [
-  // --- NETTOYAGE CANAPÉ ---
   {
     id: 4,
     slug: 'nettoyage-canape',
     title: 'Nettoyage de canapé',
     heroTitle: 'Nettoyage de canapé',
     heroTitleDirect: 'Nettoyage de canapés',
-    // title SERP, distinct du H1 volontairement (ne pas propager au menu, aux pages ville, au JSON-LD ni au modal)
     seoTitle: 'Nettoyage de canapés',
     heroSubtitle: 'à Fontainebleau et en Seine-et-Marne',
     shortDescription: 'Nettoyage professionnel de canapé à domicile. Injection-extraction, détachage, désodorisation.',
@@ -88,7 +85,6 @@ Tous nos produits sont certifiés sans danger pour les enfants et les animaux.`,
     heroImageAlt: 'Technicien professionnel nettoyant un canapé à domicile avec matériel d\'injection-extraction'
   },
 
-  // --- NETTOYAGE MATELAS ---
   {
     id: 5,
     slug: 'nettoyage-matelas',
@@ -172,7 +168,6 @@ Ce qui est inclus dans le nettoyage :
   }
 ];
 
-// Tailles de canapé pour formulaire
 export const canapeTypes = [
   { value: 'fauteuil', label: 'Fauteuil' },
   { value: 'droit', label: 'Canapé droit' },
@@ -181,7 +176,6 @@ export const canapeTypes = [
   { value: 'autre', label: 'Autre (à préciser)' }
 ];
 
-// Tailles de matelas pour formulaire
 export const matelasSizes = [
   { value: '1place', label: 'Matelas 1 place' },
   { value: '2places-140', label: 'Matelas 2 places (140)' },
