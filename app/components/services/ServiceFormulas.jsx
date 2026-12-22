@@ -142,9 +142,9 @@ export default function ServiceFormulas({
             <div className="!mt-10 flex justify-center gap-5 flex-wrap">
               {[
                 { value: 'fauteuil', label: 'Fauteuil' },
-                { value: '2-3places', label: '2-3 places' },
-                { value: '4-5places', label: '4-5 places' },
-                { value: 'U', label: 'Forme U' }
+                { value: 'droit', label: 'Canapé droit' },
+                { value: 'angle', label: "Canapé d'angle" },
+                { value: 'panoramique', label: 'Canapé panoramique' }
               ].map((canapeSize) => (
                 <button
                   key={canapeSize.value}

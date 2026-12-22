@@ -53,10 +53,10 @@ Tous nos produits sont certifiés sans danger pour les enfants et les animaux.`,
       {
         name: 'Nettoyage',
         price: {
-          'fauteuil': '50€',
-          '2-3places': '100€',
-          '4-5places': '120€',
-          'U': '150€'
+          'fauteuil': '60€',
+          'droit': '100€',
+          'angle': '150€',
+          'panoramique': '200€'
         },
         description: 'Nettoyage complet avec injection-extraction professionnelle, détachage et désodorisation.',
         benefits: [
@@ -175,9 +175,9 @@ Ce qui est inclus dans le nettoyage :
 // Tailles de canapé pour formulaire
 export const canapeTypes = [
   { value: 'fauteuil', label: 'Fauteuil' },
-  { value: '2-3places', label: 'Canapé 2/3 places' },
-  { value: '4-5places', label: 'Canapé 4/5 places' },
-  { value: 'U', label: 'Forme de U' },
+  { value: 'droit', label: 'Canapé droit' },
+  { value: 'angle', label: "Canapé d'angle" },
+  { value: 'panoramique', label: 'Canapé panoramique' },
   { value: 'autre', label: 'Autre (à préciser)' }
 ];
 

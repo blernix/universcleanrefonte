@@ -264,12 +264,12 @@ export default function ServiceComparison({ service, onOpenModal }) {
                     <div className="text-blue-100 text-xs">
                        {(service.slug === 'nettoyage-canape' || service.slug === 'nettoyage-matelas')
                          ? (() => {
-                             const basePrice = formula.price?.['2-3places'] || formula.price?.enfant || 'Sur devis';
+                             const basePrice = formula.price?.['droit'] || formula.price?.enfant || 'Sur devis';
                              if (basePrice === 'Sur devis') return basePrice;
                              const { discounted } = calculateDiscountedPrice(basePrice);
                              return discounted;
                            })()
-                         : formula.price?.classe1 || formula.price?.['2-3places'] || 'Sur devis'}
+                         : formula.price?.classe1 || formula.price?.['droit'] || 'Sur devis'}
                     </div>
                   </div>
                 );
