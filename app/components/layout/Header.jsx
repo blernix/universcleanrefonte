@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Phone, Menu, X, ChevronDown, Facebook, Instagram } from 'lucide-react';
 import { servicesData } from '@/app/data/services';
 

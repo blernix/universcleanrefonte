@@ -8,9 +8,6 @@ export default function SkipLinks() {
       <a href="#services" className="skip-link">
         Aller aux services
       </a>
-      <a href="#contact" className="skip-link">
-        Aller au formulaire de contact
-      </a>
 
       <style jsx>{`
         .skip-links {

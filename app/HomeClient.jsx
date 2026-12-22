@@ -7,7 +7,6 @@ import About from './components/home/About';
 import Partenaires from './components/home/Partenaires';
 import GoogleReviews from './components/GoogleReviews';
 import FAQ from './components/home/FAQ';
-import CTABanner from './components/home/CTABanner';
 import Modal from './components/Modal';
 import ContactForm from './components/ContactForm';
 import Header from './components/layout/Header';

@@ -10,11 +10,9 @@ import SectionSeparator from '@/app/components/SectionSeparator';
 import RedirectConfirmModal from '@/app/components/RedirectConfirmModal';
 
 import ServiceHero from '@/app/components/services/ServiceHero';
-import ServiceFormulasIntro from '@/app/components/services/ServiceFormulasIntro';
 import ServiceFormulas from '@/app/components/services/ServiceFormulas';
 import ServiceComparison from '@/app/components/services/ServiceComparison';
 import ServiceProcess from '@/app/components/services/ServiceProcess';
-import ServiceBenefits from '@/app/components/services/ServiceBenefits';
 import ServiceFAQ from '@/app/components/services/ServiceFAQ';
 import GoogleReviews from '@/app/components/GoogleReviews';
 import ServiceCTA from '@/app/components/services/ServiceCTA';

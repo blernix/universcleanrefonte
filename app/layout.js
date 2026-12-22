@@ -2,7 +2,6 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import SmoothAnchor from "./components/SmoothAnchor";
 import MobileCTA from "./components/MobileCTA";
-import DispooWidget from "./components/DispooWidget";
 
 const inter = Inter({
   variable: "--font-inter",

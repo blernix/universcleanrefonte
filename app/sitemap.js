@@ -15,6 +15,18 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 1.0,
     },
+    {
+      url: `${baseUrl}/mentions-legales/`,
+      lastModified: lastModifiedDate,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/politique-confidentialite/`,
+      lastModified: lastModifiedDate,
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    },
   ];
 
   const servicePages = servicesData.map((service) => ({

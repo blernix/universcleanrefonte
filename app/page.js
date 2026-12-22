@@ -3,6 +3,9 @@ import HomeClient from './HomeClient';
 export const metadata = {
   title: 'Univers Clean 77 — Nettoyage Professionnel à Fontainebleau et Alentours',
   description: 'Nettoyage professionnel de canapé, matelas, locaux et fin de chantier à Fontainebleau et alentours (77). Intervention rapide, résultat garanti. Devis en 24h.',
+  alternates: {
+    canonical: '/',
+  },
 
   openGraph: {
     type: 'website',
